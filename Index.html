@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria Amazonas - Cuidado Especializado para Perros y Gatos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A9D8F;
+            --primary-light: #76C7BC;
+            --primary-dark: #1D6F65;
+            --secondary: #E9C46A;
+            --secondary-light: #F4DCA9;
+            --accent: #E76F51;
+            --light: #F8F9FA;
+            --dark: #264653;
+            --gray: #6C757D;
+            --light-gray: #E9ECEF;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(42, 157, 143, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #D65C3E;
+            transform: translateY(-3px);
+        }
+
+        /* LOBBY PRINCIPAL */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1) 0%, rgba(233, 196, 106, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-text h2 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* SERVICIOS */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 4px solid var(--primary-light);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(42, 157, 143, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        /* SISTEMA DE CITAS */
+        .appointment {
+            padding: 80px 0;
+            background-color: #F8FDFC;
+        }
+
+        .appointment-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .appointment-form {
+            flex: 1;
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .appointment-info {
+            flex: 1;
+        }
+
+        .appointment-info h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+        }
+
+        .appointment-info ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .appointment-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .appointment-info i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        /* TIENDA */
+        .store {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .store-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background-color: rgba(233, 196, 106, 0.2);
+            color: var(--dark);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .product-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-left: 5px;
+        }
+
+        /* PLANES DE MEMBRESÍA */
+        .membership {
+            padding: 80px 0;
+            background-color: #F8FDFC;
+        }
+
+        .plans {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .plan-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card.popular {
+            border-top: 5px solid var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .plan-card.popular::before {
+            content: 'MÁS POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .plan-name {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .plan-price {
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .plan-period {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features i {
+            color: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #CCCCCC;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-info i {
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #AAAAAA;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .appointment-container {
+                flex-direction: column;
+            }
+            
+            .plan-card.popular {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .hero-text h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .services-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Veterinaria Amazonas</h1>
+                        <span>Cuidado especializado para perros y gatos</span>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#citas">Reservar Cita</a></li>
+                        <li><a href="#tienda">Tienda</a></li>
+                        <li><a href="#membresia">Membresía</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-cta">
+                    <a href="#citas" class="btn btn-primary">Reservar Cita</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- LOBBY PRINCIPAL -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Cuidamos de tu <span>mascota</span> como si fuera nuestra</h2>
+                    <p>En Veterinaria Amazonas combinamos medicina veterinaria de excelencia con precios accesibles. Tu mascota merece la mejor atención, y tú la tranquilidad de saber que está en buenas manos.</p>
+                    <div class="hero-buttons">
+                        <a href="#citas" class="btn btn-primary">Reservar Cita Médica</a>
+                        <a href="#tienda" class="btn btn-secondary">Ver Productos</a>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5,000+</span>
+                            <span class="stat-label">Mascotas atendidas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Años de experiencia</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Clientes satisfechos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1579168765467-3b235f938439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Veterinaria atendiendo a un perro y un gato">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS VETERINARIOS -->
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios Veterinarios</h2>
+                <p>Cuidado integral para la salud de tu mascota</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>Consulta General</h3>
+                    <p>Revisión completa de salud, diagnóstico y tratamiento de enfermedades comunes.</p>
+                    <div class="price">$35 <span>/consulta</span></div>
+                    <a href="#citas" class="btn btn-primary">Reservar</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>Vacunación</h3>
+                    <p>Programa completo de vacunación para perros y gatos según su edad y necesidades.</p>
+                    <div class="price">$25 <span>/vacuna</span></div>
+                    <a href="#citas" class="btn btn-primary">Reservar</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Cirugía Veterinaria</h3>
+                    <p>Intervenciones quirúrgicas con equipo de última generación y anestesia segura.</p>
+                    <div class="price">Desde $150</div>
+                    <a href="#citas" class="btn btn-primary">Consultar</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <h3>Odontología</h3>
+                    <p>Limpieza dental, extracciones y tratamiento de enfermedades bucales en mascotas.</p>
+                    <div class="price">$80 <span>/limpieza</span></div>
+                    <a href="#citas" class="btn btn-primary">Reservar</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-x-ray"></i>
+                    </div>
+                    <h3>Radiografías</h3>
+                    <p>Diagnóstico por imagen con tecnología digital para un diagnóstico preciso.</p>
+                    <div class="price">$45 <span>/radiografía</span></div>
+                    <a href="#citas" class="btn btn-primary">Reservar</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-prescription-bottle"></i>
+                    </div>
+                    <h3>Farmacia Veterinaria</h3>
+                    <p>Medicamentos y productos especializados con asesoría profesional incluida.</p>
+                    <div class="price">Variados</div>
+                    <a href="#tienda" class="btn btn-secondary">Ver productos</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SISTEMA DE CITAS -->
+    <section class="appointment" id="citas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Reserva tu Cita Médica</h2>
+                <p>Fácil, rápido y seguro. Agenda en menos de 2 minutos</p>
+            </div>
+            
+            <div class="appointment-container">
+                <div class="appointment-form">
+                    <h3 class="form-title">Solicitar Cita</h3>
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="petName">Nombre de tu mascota</label>
+                                <input type="text" id="petName" class="form-control" placeholder="Ej: Rocky" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="petType">Tipo de mascota</label>
+                                <select id="petType" class="form-control" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="perro">Perro</option>
+                                    <option value="gato">Gato</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="service">Servicio requerido</label>
+                                <select id="service" class="form-control" required>
+                                    <option value="">Seleccionar servicio</option>
+                                    <option value="consulta">Consulta General</option>
+                                    <option value="vacunacion">Vacunación</option>
+                                    <option value="cirugia">Cirugía</option>
+                                    <option value="odontologia">Odontología</option>
+                                    <option value="emergencia">Emergencia</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="date">Fecha preferida</label>
+                                <input type="date" id="date" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Tu nombre completo</label>
+                                <input type="text" id="name" class="form-control" placeholder="Ej: Juan Pérez" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Ej: 555-1234" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="symptoms">Síntomas o motivo de consulta</label>
+                            <textarea id="symptoms" class="form-control" rows="3" placeholder="Describe los síntomas o el motivo de la consulta"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-accent btn-block" style="width: 100%;">Reservar Cita Ahora</button>
+                        <p style="text-align: center; margin-top: 15px; font-size: 14px; color: var(--gray);">Te contactaremos en menos de 1 hora para confirmar</p>
+                    </form>
+                </div>
+                
+                <div class="appointment-info">
+                    <h3>¿Por qué reservar con nosotros?</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Confirmación inmediata:</strong> Recibe confirmación de tu cita al instante</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Precios transparentes:</strong> Sin cargos ocultos, sabrás el costo desde el inicio</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Recordatorios automáticos:</strong> Te avisamos por SMS y email antes de tu cita</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Emergencias 24/7:</strong> Servicio de urgencias disponible las 24 horas</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Segunda opinión gratuita:</strong> Dudas sobre un diagnóstico? Te asesoramos sin costo</li>
+                    </ul>
+                    
+                    <div style="background-color: rgba(42, 157, 143, 0.1); padding: 20px; border-radius: var(--radius); margin-top: 30px;">
+                        <h4 style="color: var(--primary-dark); margin-bottom: 10px;">¿Es una emergencia?</h4>
+                        <p style="margin-bottom: 15px;">Si tu mascota necesita atención inmediata, llama ahora:</p>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-phone-alt" style="color: var(--accent); font-size: 24px;"></i>
+                            <div>
+                                <div style="font-size: 24px; font-weight: 700; color: var(--accent);">(01) 555-EMERGENCIA</div>
+                                <div style="font-size: 14px; color: var(--gray);">Línea disponible las 24 horas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIENDA VETERINARIA -->
+    <section class="store" id="tienda">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tienda Veterinaria</h2>
+                <p>Productos de calidad para la salud y bienestar de tu mascota</p>
+            </div>
+            
+            <div class="store-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="alimento">Alimentos</button>
+                <button class="filter-btn" data-filter="medicamento">Medicamentos</button>
+                <button class="filter-btn" data-filter="accesorio">Accesorios</button>
+                <button class="filter-btn" data-filter="higiene">Higiene</button>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-category="alimento">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596040033221-a88f6f0545d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Alimento para perros">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Alimento</span>
+                        <h4 class="product-name">Alimento Premium para Perros Adultos</h4>
+                        <p class="product-description">Nutrición balanceada con proteína de alta calidad. Presentación 15kg.</p>
+                        <div class="product-price">$45.99 <span>$52.99</span></div>
+                        <button class="btn btn-primary" style="width: 100%;">Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="alimento">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Alimento para gatos">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Alimento</span>
+                        <h4 class="product-name">Alimento para Gatos Castrados</h4>
+                        <p class="product-description">Fórmula especial para control de peso. Presentación 7.5kg.</p>
+                        <div class="product-price">$32.50</div>
+                        <button class="btn btn-primary" style="width: 100%;">Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="medicamento">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Medicamento veterinario">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Medicamento</span>
+                        <h4 class="product-name">Antiparasitario Interno</h4>
+                        <p class="product-description">Tratamiento efectivo contra parásitos intestinales. Para perros y gatos.</p>
+                        <div class="product-price">$18.75</div>
+                        <button class="btn btn-primary" style="width: 100%;">Añadir al carrito</button>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-category="accesorio">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Juguete para mascotas">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Accesorio</span>
+                        <h4 class="product-name">Juguete interactivo para Perros</h4>
+                        <p class="product-description">Promueve la actividad mental y reduce la ansiedad por separación.</p>
+                        <div class="product-price">$14.99 <span>$19.99</span></div>
+                        <button class="btn btn-primary" style="width: 100%;">Añadir al carrito</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#" class="btn btn-secondary">Ver todos los productos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANES DE MEMBRESÍA -->
+    <section class="membership" id="membresia">
+        <div class="container">
+            <div class="section-title">
+                <h2>Planes de Salud para Mascotas</h2>
+                <p>Ahorra hasta un 40% en cuidado preventivo con nuestros planes</p>
+            </div>
+            
+            <div class="plans">
+                <div class="plan-card">
+                    <h3 class="plan-name">Plan Básico</h3>
+                    <div class="plan-price">$29<span>/mes</span></div>
+                    <div class="plan-period">Para mascotas sanas</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 1 consulta general anual</li>
+                        <li><i class="fas fa-check"></i> 20% descuento en vacunas</li>
+                        <li><i class="fas fa-check"></i> 15% descuento en alimentos</li>
+                        <li><i class="fas fa-check"></i> Recordatorio de vacunas</li>
+                        <li><i class="fas fa-times"></i> No incluye emergencias</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Contratar plan</a>
+                </div>
+                
+                <div class="plan-card popular">
+                    <h3 class="plan-name">Plan Premium</h3>
+                    <div class="plan-price">$49<span>/mes</span></div>
+                    <div class="plan-period">Mascotas con necesidades especiales</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 4 consultas generales anuales</li>
+                        <li><i class="fas fa-check"></i> Vacunas incluidas</li>
+                        <li><i class="fas fa-check"></i> 25% descuento en alimentos</li>
+                        <li><i class="fas fa-check"></i> Desparasitación incluida</li>
+                        <li><i class="fas fa-check"></i> 1 urgencia anual incluida</li>
+                    </ul>
+                    <a href="#" class="btn btn-accent">Contratar plan</a>
+                </div>
+                
+                <div class="plan-card">
+                    <h3 class="plan-name">Plan Familiar</h3>
+                    <div class="plan-price">$79<span>/mes</span></div>
+                    <div class="plan-period">Para 2 o más mascotas</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 6 consultas anuales totales</li>
+                        <li><i class="fas fa-check"></i> Vacunas incluidas para todas</li>
+                        <li><i class="fas fa-check"></i> 30% descuento en alimentos</li>
+                        <li><i class="fas fa-check"></i> 2 urgencias anuales incluidas</li>
+                        <li><i class="fas fa-check"></i> Prioridad en citas</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Contratar plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Veterinaria Amazonas</h3>
+                    <p style="margin-bottom: 20px; color: #CCCCCC;">Cuidamos de tu mascota con amor, experiencia y los mejores precios. Salud animal accesible para todos.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#citas">Reservar Cita</a></li>
+                        <li><a href="#tienda">Tienda</a></li>
+                        <li><a href="#membresia">Planes de Salud</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Horarios de Atención</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="far fa-clock"></i>
+                            <div>
+                                <strong>Lunes a Viernes:</strong><br>
+                                8:00 AM - 8:00 PM
+                            </div>
+                        </li>
+                        <li>
+                            <i class="far fa-clock"></i>
+                            <div>
+                                <strong>Sábados:</strong><br>
+                                9:00 AM - 4:00 PM
+                            </div>
+                        </li>
+                        <li>
+                            <i class="far fa-clock"></i>
+                            <div>
+                                <strong>Emergencias:</strong><br>
+                                24 horas / 7 días
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>Av. Amazonas 1234, Quito, Ecuador</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Consultas:</strong> (02) 255-1234<br>
+                                <strong>Emergencias:</strong> (02) 255-EMER
+                            </div>
+                        </li>
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <div>info@veterinariaamazonas.com</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Veterinaria Amazonas. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: var(--accent);"></i> para el bienestar de tus mascotas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de filtrado para la tienda
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remover clase active de todos los botones
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Añadir clase active al botón clickeado
+                button.classList.add('active');
+                
+                // Obtener filtro
+                const filter = button.getAttribute('data-filter');
+                
+                // Filtrar productos
+                document.querySelectorAll('.product-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Manejo del formulario de citas
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí normalmente enviaríamos los datos a un servidor
+            // Por ahora solo mostraremos una alerta
+            alert('¡Cita reservada con éxito! Te contactaremos en menos de 1 hora para confirmar los detalles.');
+            
+            // Limpiar formulario
+            this.reset();
+            
+            // Enfoque en el primer campo
+            document.getElementById('petName').focus();
+        });
+        
+        // Configurar la fecha mínima en el formulario de citas (hoy)
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').setAttribute('min', today);
+        
+        // Navegación suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Actualizar automáticamente el año en el copyright
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyrightElement = document.querySelector('.copyright p');
+            if(copyrightElement) {
+                const currentYear = new Date().getFullYear();
+                copyrightElement.innerHTML = copyrightElement.innerHTML.replace('2023', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>
